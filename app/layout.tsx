@@ -1,6 +1,49 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import LenisProvider from "../components/LenisProvider";
+import localFont from "next/font/local";
+import Menu from "../components/Menu/Menu";
+
+const appleGaramond = localFont({
+  src: [
+    { path: "../public/font/AppleGaramond-Light.ttf", weight: "300", style: "normal" },
+    { path: "../public/font/AppleGaramond-LightItalic.ttf", weight: "300", style: "italic" },
+    { path: "../public/font/AppleGaramond.ttf", weight: "400", style: "normal" },
+    { path: "../public/font/AppleGaramond-Italic.ttf", weight: "400", style: "italic" },
+    { path: "../public/font/AppleGaramond-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../public/font/AppleGaramond-BoldItalic.ttf", weight: "700", style: "italic" },
+  ],
+  variable: "--font-apple",
+  display: "swap",
+});
+
+const coolveticaRg = localFont({
+  src: [
+    { path: "../public/font/Coolvetica Rg.ttf", weight: "400", style: "normal" },
+    { path: "../public/font/Coolvetica Rg It.ttf", weight: "400", style: "italic" },
+  ],
+  variable: "--font-cool-rg",
+  display: "swap",
+});
+
+const coolveticaCond = localFont({
+  src: [{ path: "../public/font/Coolvetica Rg Cond.ttf", weight: "400", style: "normal" }],
+  variable: "--font-cool-cond",
+  display: "swap",
+});
+
+const coolveticaCram = localFont({
+  src: [{ path: "../public/font/Coolvetica Rg Cram.ttf", weight: "400", style: "normal" }],
+  variable: "--font-cool-cram",
+  display: "swap",
+});
+
+const coolveticaHv = localFont({
+  src: [{ path: "../public/font/Coolvetica Hv Comp.ttf", weight: "800", style: "normal" }],
+  variable: "--font-cool-hv",
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +68,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${appleGaramond.variable} ${coolveticaRg.variable} ${coolveticaCond.variable} ${coolveticaCram.variable} ${coolveticaHv.variable} antialiased`}
       >
-        {children}
+        <Menu />
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );

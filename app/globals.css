@@ -1,26 +1,331 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-apple, var(--font-geist-sans));
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utility classes for available local fonts */
+:root {
+  --font-cool: var(--font-cool-rg);
 }
+
+.font-cool { font-family: var(--font-cool), var(--font-sans); }
+.font-cool-condensed { font-family: var(--font-cool-cond), var(--font-sans); }
+.font-cool-cram { font-family: var(--font-cool-cram), var(--font-sans); }
+.font-cool-heavy { font-family: var(--font-cool-hv), var(--font-sans); }
+
+/* AppleGaramond utility */
+.font-apple { font-family: var(--font-apple), var(--font-sans); }
+
+/* Example usage:
+   <h1 class="font-cool">Heading</h1>
+   <p class="font-cool-condensed">Condensed text</p>
+*/
+
+/* --- Menu styles (ported from original project) --- */
+.menu-container {
+  position: fixed;
+  inset: 0; /* cover viewport */
+  z-index: 100000;
+  pointer-events: none;
+}
+
+.menu-bar {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35); /* slightly darker so visible on images */
+  backdrop-filter: blur(10px);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  pointer-events: all;
+  z-index: 120000;
+  padding: 0 1rem;
+}
+
+.menu-bar-container {
+  background-color: transparent;
+  width: 100%;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.7em 0.1em 1em;
+}
+
+.menu-logo a {
+  position: relative;
+  display: inline-block;
+  top: -0.05em;
+  color: #fff; /* ensure visible on images */
+}
+
+.menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+
+.menu-toggle {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hamburger-icon {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  height: 40px;
+  width: 60px;
+  border-radius: 0.6rem;
+  background: transparent;
+  transition: all 300ms;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.hamburger-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hamburger-icon:before,
+.hamburger-icon:after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 1.5px;
+  background: #fff;
+  transition: all 300ms ease-in-out;
+  transition-delay: 150ms;
+  will-change: transform;
+}
+
+.hamburger-icon:before { transform: translateY(-3px); }
+.hamburger-icon:after { transform: translateY(3px); }
+.active.hamburger-icon:before { transform: translateY(0) rotate(45deg); }
+.active.hamburger-icon:after { transform: translateY(0) rotate(-45deg); }
+
+.menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 4em);
+  height: calc(100svh - 4em);
+  background: transparent;
+  border-radius: 1rem;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 100000;
+  margin: 2em;
+}
+
+.menu-link-item {
+  position: relative;
+  padding: 1em 0 0.125em 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  text-align: center;
+  pointer-events: all;
+}
+
+.menu-link-item .menu-link-item-holder { position: relative; will-change: transform; }
+
+.menu-link-item .menu-link-item-holder a {
+  position: relative;
+  color: var(--bg);
+  font-family: "Rader", sans-serif;
+  font-size: 7vw;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 80%;
+  transition: color 0.3s;
+}
+
+.menu-link-item .menu-link-item-holder:hover a { color: rgba(255, 255, 255, 1); }
+
+@media (max-width: 1000px) {
+  .menu { width: calc(100% - 2.5em); height: calc(100svh - 2.5em); margin: 1.25em; }
+  .menu-bar { margin: 1.25em; width: calc(100% - 2.5em); }
+  .menu-toggle { justify-content: flex-end; }
+  .menu-col { width: 100%; flex-direction: column; }
+  .menu-link-item .menu-link-item-holder a { font-size: 16vw; }
+}
+
+/* --- end Menu styles --- */
+
+/* --- Home hero styles (ported) --- */
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  padding: 2em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.hero .hero-header h1 { font-size: 20vw; line-height: 0.9; }
+.hero .hero-header.hero-header-1 { position: relative; transform: translateX(-20%); z-index: -1; }
+.hero .hero-header.hero-header-2 { position: relative; transform: translateX(20%); z-index: 2; }
+
+.hero-img-holder {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  padding: 2em;
+}
+
+.hero-img-holder .hero-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateY(-110%) scale(0.25) rotate(-15deg);
+  border: 0.3em solid var(--color-foreground);
+  border-radius: 2em;
+  overflow: hidden;
+}
+
+.hero-img-holder .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* featured/work and other styles omitted here (kept in original)
+   Keep responsive blocks from the provided CSS above if needed */
+
+/* --- end Home hero styles --- */
