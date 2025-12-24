@@ -62,20 +62,27 @@ const Hero: React.FC = () => {
 
   return (
     <>
-      <section className="hero bg-[#EDF1E8]">
-        <div className="hero-header-wrapper">
-          <div className="hero-header hero-header-1">
-            <h1>Otis</h1>
+      <section className="hero bg-[#EDF1E8] relative w-screen h-screen p-8 flex flex-col justify-center items-center overflow-x-hidden">
+        <div className="hero-header-wrapper w-full">
+          <div
+            className="hero-header hero-header-1 w-full"
+            style={{ transform: "translateX(-20%)", position: "relative", zIndex: -1 }}
+          >
+            <h1 className="text-[20vw] leading-[0.9]">Otis</h1>
           </div>
-          <div className="hero-header hero-header-2">
-            <h1>Valen</h1>
+          <div
+            className="hero-header hero-header-2 w-full"
+            style={{ transform: "translateX(20%)", position: "relative", zIndex: 2 }}
+          >
+            <h1 className="text-[20vw] leading-[0.9]">Valen</h1>
           </div>
         </div>
-        <div className="hero-footer">
-          <div className="hero-footer-symbols">
-            <img src="/images/global/symbols.png" alt="" />
+
+        <div className="hero-footer absolute bottom-0 w-full p-8 flex justify-between items-center">
+          <div className="hero-footer-symbols h-4">
+            <img src="/images/global/symbols.png" alt="" className="h-4" />
           </div>
-          <div className="hero-footer-scroll-down">
+          <div className="hero-footer-scroll-down absolute left-1/2 -translate-x-1/2">
             <p className="mn">Pixels by Otis / 2025</p>
           </div>
           <div className="hero-footer-tags">
@@ -85,9 +92,12 @@ const Hero: React.FC = () => {
       </section>
 
       {/* hero image holder (keeps identical markup to your original) */}
-      <section className="hero-img-holder" ref={holderRef}>
-        <div className="hero-img">
-          <img ref={imgRef} src="/images/work-items/work-item-1.jpg" alt="" />
+      <section className="hero-img-holder relative w-screen h-screen p-8" ref={holderRef}>
+        <div
+          className="hero-img w-full h-full overflow-hidden rounded-[2em]"
+          style={{ transform: "translateY(-110%) scale(0.25) rotate(-15deg)", border: "0.3em solid var(--fg)" }}
+        >
+          <img ref={imgRef} src="/images/work-items/work-item-1.jpg" alt="" className="w-full h-full object-cover block" />
         </div>
       </section>
     </>
