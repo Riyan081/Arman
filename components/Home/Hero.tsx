@@ -19,12 +19,27 @@ const Hero: React.FC = () => {
 
     let currentImageIndex = 1;
     const totalImages = 10;
+    let isAnimationComplete = false;
 
-    // image cycling (matches original script)
-    intervalRef.current = window.setInterval(() => {
-      currentImageIndex = currentImageIndex >= totalImages ? 1 : currentImageIndex + 1;
-      heroImg.src = `/images/work-items/work-item-${currentImageIndex}.jpg`;
-    }, 250);
+    // Start image cycling
+    const startCycling = () => {
+      if (intervalRef.current) return; // Already cycling
+      
+      intervalRef.current = window.setInterval(() => {
+        if (!isAnimationComplete) {
+          currentImageIndex = currentImageIndex >= totalImages ? 1 : currentImageIndex + 1;
+          heroImg.src = `/images/work-items/work-item-${currentImageIndex}.jpg`;
+        }
+      }, 250);
+    };
+
+    // Stop image cycling
+    const stopCycling = () => {
+      if (intervalRef.current) {
+        window.clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
 
     const initAnimations = () => {
       if (scrollTriggerInstance.current) {
@@ -44,10 +59,23 @@ const Hero: React.FC = () => {
             scale: 0.25 + 0.75 * progress,
             rotation: -15 + 15 * progress,
           });
+
+          // When animation completes (progress reaches 1)
+          if (progress >= 0.99 && !isAnimationComplete) {
+            isAnimationComplete = true;
+            stopCycling();
+          } 
+          // When scrolling back up, restart cycling
+          else if (progress < 0.99 && isAnimationComplete) {
+            isAnimationComplete = false;
+            startCycling();
+          }
         },
       });
     };
 
+    // Start cycling initially
+    startCycling();
     initAnimations();
 
     const onResize = () => initAnimations();
@@ -55,7 +83,7 @@ const Hero: React.FC = () => {
 
     return () => {
       window.removeEventListener("resize", onResize);
-      if (intervalRef.current) window.clearInterval(intervalRef.current);
+      stopCycling();
       if (scrollTriggerInstance.current) scrollTriggerInstance.current.kill();
     };
   }, []);
@@ -91,7 +119,7 @@ const Hero: React.FC = () => {
         </div>
       </section>
 
-      {/* hero image holder (keeps identical markup to your original) */}
+      {/* hero image holder */}
       <section className="hero-img-holder relative w-screen h-screen p-8" ref={holderRef}>
         <div
           className="hero-img w-full h-full overflow-hidden rounded-[2em]"
