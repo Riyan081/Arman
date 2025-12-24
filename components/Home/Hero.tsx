@@ -1,12 +1,71 @@
-import React from "react";
+"use client";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const Hero: React.FC = () => {
+  const holderRef = useRef<HTMLElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
+  const scrollTriggerInstance = useRef<any>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const holder = holderRef.current;
+    const heroImg = imgRef.current;
+    if (!holder || !heroImg) return;
+
+    let currentImageIndex = 1;
+    const totalImages = 10;
+
+    // image cycling (matches original script)
+    intervalRef.current = window.setInterval(() => {
+      currentImageIndex = currentImageIndex >= totalImages ? 1 : currentImageIndex + 1;
+      heroImg.src = `/images/work-items/work-item-${currentImageIndex}.jpg`;
+    }, 250);
+
+    const initAnimations = () => {
+      if (scrollTriggerInstance.current) {
+        try {
+          scrollTriggerInstance.current.kill();
+        } catch (e) {}
+      }
+
+      scrollTriggerInstance.current = ScrollTrigger.create({
+        trigger: holder,
+        start: "top bottom",
+        end: "top top",
+        onUpdate: (self) => {
+          const progress = self.progress;
+          gsap.set(holder.querySelector(".hero-img"), {
+            y: `${-110 + 110 * progress}%`,
+            scale: 0.25 + 0.75 * progress,
+            rotation: -15 + 15 * progress,
+          });
+        },
+      });
+    };
+
+    initAnimations();
+
+    const onResize = () => initAnimations();
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (intervalRef.current) window.clearInterval(intervalRef.current);
+      if (scrollTriggerInstance.current) scrollTriggerInstance.current.kill();
+    };
+  }, []);
+
   return (
     <>
       <section className="hero bg-[#EDF1E8]">
         <div className="hero-header-wrapper">
           <div className="hero-header hero-header-1">
-            <h1 >Otis</h1>
+            <h1>Otis</h1>
           </div>
           <div className="hero-header hero-header-2">
             <h1>Valen</h1>
@@ -26,9 +85,9 @@ const Hero: React.FC = () => {
       </section>
 
       {/* hero image holder (keeps identical markup to your original) */}
-      <section className="hero-img-holder">
+      <section className="hero-img-holder" ref={holderRef}>
         <div className="hero-img">
-          <img src="/images/hero/img1.jpg" alt="" />
+          <img ref={imgRef} src="/images/work-items/work-item-1.jpg" alt="" />
         </div>
       </section>
     </>
