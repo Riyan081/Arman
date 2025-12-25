@@ -1,6 +1,7 @@
 import Hero from "@/components/Home/Hero";
 import BottomText from "@/components/Home/BottomText";
 import Image from "next/image";
+import FeaturedWork from "@/components/FeaturedWork";
 
 export default function Home() {
      
@@ -23,6 +24,8 @@ export default function Home() {
       </section>
       
         <Hero />
+        <FeaturedWork />
+
      
 
      
