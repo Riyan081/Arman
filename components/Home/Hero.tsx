@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -8,6 +8,8 @@ const Hero: React.FC = () => {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const intervalRef = useRef<number | null>(null);
   const scrollTriggerInstance = useRef<any>(null);
+  const cardScrollTrigger = useRef<any>(null);
+  const [showCards, setShowCards] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -20,10 +22,11 @@ const Hero: React.FC = () => {
     let currentImageIndex = 1;
     const totalImages = 10;
     let isAnimationComplete = false;
+    let isGapAnimationCompleted = false;
+    let isFlipAnimationCompleted = false;
 
-    // Start image cycling
     const startCycling = () => {
-      if (intervalRef.current) return; // Already cycling
+      if (intervalRef.current) return;
       
       intervalRef.current = window.setInterval(() => {
         if (!isAnimationComplete) {
@@ -33,7 +36,6 @@ const Hero: React.FC = () => {
       }, 250);
     };
 
-    // Stop image cycling
     const stopCycling = () => {
       if (intervalRef.current) {
         window.clearInterval(intervalRef.current);
@@ -48,6 +50,13 @@ const Hero: React.FC = () => {
         } catch (e) {}
       }
 
+      if (cardScrollTrigger.current) {
+        try {
+          cardScrollTrigger.current.kill();
+        } catch (e) {}
+      }
+
+      // Initial hero animation
       scrollTriggerInstance.current = ScrollTrigger.create({
         trigger: holder,
         start: "top bottom",
@@ -60,21 +69,146 @@ const Hero: React.FC = () => {
             rotation: -15 + 15 * progress,
           });
 
-          // When animation completes (progress reaches 1)
           if (progress >= 0.99 && !isAnimationComplete) {
             isAnimationComplete = true;
             stopCycling();
+            setShowCards(true);
           } 
-          // When scrolling back up, restart cycling
           else if (progress < 0.99 && isAnimationComplete) {
             isAnimationComplete = false;
             startCycling();
+            setShowCards(false);
+          }
+        },
+      });
+
+      // Card animation after hero settles
+      cardScrollTrigger.current = ScrollTrigger.create({
+        trigger: holder,
+        start: "top top",
+        end: `+=${window.innerHeight * 3}px`,
+        scrub: 1,
+        pin: true,
+        pinSpacing: true,
+        onUpdate: (self) => {
+          const progress = self.progress;
+          
+          const cardContainer = holder.querySelector(".card-container");
+          const stickyHeader = holder.querySelector(".sticky-header h1");
+
+          if (!cardContainer || !stickyHeader) return;
+
+          // Header fade in
+          if (progress >= 0.1 && progress <= 0.25) {
+            const headerProgress = gsap.utils.mapRange(0.1, 0.25, 0, 1, progress);
+            const yValue = gsap.utils.mapRange(0, 1, 40, 0, headerProgress);
+            const opacityValue = gsap.utils.mapRange(0, 1, 0, 1, headerProgress);
+
+            gsap.set(stickyHeader, {
+              y: yValue,
+              opacity: opacityValue,
+            });
+          } else if (progress < 0.1) {
+            gsap.set(stickyHeader, {
+              y: 40,
+              opacity: 0,
+            });
+          } else if (progress > 0.25) {
+            gsap.set(stickyHeader, {
+              y: 0,
+              opacity: 1,
+            });
+          }
+
+          // Width animation
+          if (progress <= 0.25) {
+            const widthPercentage = gsap.utils.mapRange(0, 0.25, 100, 75, progress);
+            gsap.set(cardContainer, { width: `${widthPercentage}%` });
+          } else {
+            gsap.set(cardContainer, { width: "75%" });
+          }
+
+          // Gap and border radius animation
+          if (progress >= 0.35 && !isGapAnimationCompleted) {
+            gsap.to(cardContainer, {
+              gap: "20px",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
+            gsap.to(["#card-1", "#card-2", "#card-3"], {
+              borderRadius: "20px",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
+            isGapAnimationCompleted = true;
+          } else if (progress < 0.35 && isGapAnimationCompleted) {
+            gsap.to(cardContainer, {
+              gap: "0px",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
+            gsap.to("#card-1", {
+              borderRadius: "20px 0 0 20px",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
+            gsap.to("#card-2", {
+              borderRadius: "0px",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
+            gsap.to("#card-3", {
+              borderRadius: "0 20px 20px 0",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
+            isGapAnimationCompleted = false;
+          }
+
+          // Flip animation
+          if (progress >= 0.7 && !isFlipAnimationCompleted) {
+            gsap.to(".card", {
+              rotationY: 180,
+              duration: 0.75,
+              ease: "power3.inOut",
+              stagger: 0.1,
+            });
+
+            gsap.to(["#card-1", "#card-3"], {
+              y: 30,
+              rotationZ: (i) => [-15, 15][i],
+              duration: 0.75,
+              ease: "power3.inOut",
+            });
+
+            isFlipAnimationCompleted = true;
+          } else if (progress < 0.7 && isFlipAnimationCompleted) {
+            gsap.to(".card", {
+              rotationY: 0,
+              duration: 0.75,
+              ease: "power3.inOut",
+              stagger: -0.1,
+            });
+
+            gsap.to(["#card-1", "#card-3"], {
+              y: 0,
+              rotationZ: 0,
+              duration: 0.75,
+              ease: "power3.inOut",
+            });
+
+            isFlipAnimationCompleted = false;
           }
         },
       });
     };
 
-    // Start cycling initially
     startCycling();
     initAnimations();
 
@@ -85,12 +219,13 @@ const Hero: React.FC = () => {
       window.removeEventListener("resize", onResize);
       stopCycling();
       if (scrollTriggerInstance.current) scrollTriggerInstance.current.kill();
+      if (cardScrollTrigger.current) cardScrollTrigger.current.kill();
     };
   }, []);
 
   return (
     <>
-      <section className="hero bg-[#EDF1E8] relative w-screen h-screen p-8 flex flex-col justify-center items-center overflow-x-hidden">
+      <section className="bg-[#EDF1E8] relative w-screen h-screen p-8 flex flex-col justify-center items-center overflow-x-hidden">
         <div className="hero-header-wrapper w-full">
           <div
             className="hero-header hero-header-1 w-full"
@@ -111,23 +246,133 @@ const Hero: React.FC = () => {
             <img src="/images/global/symbols.png" alt="" className="h-4" />
           </div>
           <div className="hero-footer-scroll-down absolute left-1/2 -translate-x-1/2">
-            <p className="mn">Pixels by Otis / 2025</p>
+            <p className="text-sm">Pixels by Otis / 2025</p>
           </div>
           <div className="hero-footer-tags">
-            <p className="mn">Portfolio Mode: ON</p>
+            <p className="text-sm">Portfolio Mode: ON</p>
           </div>
         </div>
       </section>
 
-      {/* hero image holder */}
-      <section className="hero-img-holder relative w-screen h-screen p-8" ref={holderRef}>
-        <div
-          className="hero-img w-full h-full overflow-hidden rounded-[2em]"
-          style={{ transform: "translateY(-110%) scale(0.25) rotate(-15deg)", border: "0.3em solid var(--fg)" }}
-        >
-          <img ref={imgRef} src="/images/work-items/work-item-1.jpg" alt="" className="w-full h-full object-cover block" />
-        </div>
+      <section className="relative w-screen h-screen p-8 bg-[#0f0f0f] flex justify-center items-center" ref={holderRef}>
+        {!showCards && (
+          <div
+            className="hero-img w-full h-full overflow-hidden rounded-[2em]"
+            style={{ 
+              transform: "translateY(-110%) scale(0.25) rotate(-15deg)", 
+              border: "0.3em solid #fff"
+            }}
+          >
+            <img 
+              ref={imgRef} 
+              src="/images/work-items/work-item-1.jpg" 
+              alt="" 
+              className="w-full h-full object-cover block" 
+            />
+          </div>
+        )}
+
+        {showCards && (
+          <>
+            <div className="sticky-header absolute top-[20%] left-1/2 -translate-x-1/2">
+              <h1 className="text-4xl md:text-6xl font-medium text-center text-white" style={{ transform: "translateY(40px)", opacity: 0 }}>
+                Three pillars with one purpose
+              </h1>
+            </div>
+
+            <div 
+              className="card-container flex w-full"
+              style={{ perspective: "1000px", transform: "translateY(40px)" }}
+            >
+              <div 
+                className="card relative flex-1"
+                id="card-1"
+                style={{ 
+                  aspectRatio: "5/7",
+                  transformStyle: "preserve-3d",
+                  transformOrigin: "top",
+                  borderRadius: "20px 0 0 20px"
+                }}
+              >
+                <div 
+                  className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
+                  style={{ backfaceVisibility: "hidden" }}
+                >
+                  <img src="/images/work-items/work-item-1.jpg" alt="" className="w-full h-full object-cover" />
+                </div>
+                <div 
+                  className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#b2b2b2] text-[#0f0f0f]"
+                  style={{ 
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)"
+                  }}
+                >
+                  <span className="absolute top-8 left-8 opacity-40">( 01 )</span>
+                  <p className="text-2xl md:text-3xl font-medium">Interactive Web Experiences</p>
+                </div>
+              </div>
+
+              <div 
+                className="card relative flex-1"
+                id="card-2"
+                style={{ 
+                  aspectRatio: "5/7",
+                  transformStyle: "preserve-3d",
+                  transformOrigin: "top"
+                }}
+              >
+                <div 
+                  className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
+                  style={{ backfaceVisibility: "hidden" }}
+                >
+                  <img src="/images/work-items/work-item-2.jpg" alt="" className="w-full h-full object-cover" />
+                </div>
+                <div 
+                  className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#ce2017] text-white"
+                  style={{ 
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)"
+                  }}
+                >
+                  <span className="absolute top-8 left-8 opacity-40">( 02 )</span>
+                  <p className="text-2xl md:text-3xl font-medium">Thoughtful Design Language</p>
+                </div>
+              </div>
+
+              <div 
+                className="card relative flex-1"
+                id="card-3"
+                style={{ 
+                  aspectRatio: "5/7",
+                  transformStyle: "preserve-3d",
+                  transformOrigin: "top",
+                  borderRadius: "0 20px 20px 0"
+                }}
+              >
+                <div 
+                  className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
+                  style={{ backfaceVisibility: "hidden" }}
+                >
+                  <img src="/images/work-items/work-item-3.jpg" alt="" className="w-full h-full object-cover" />
+                </div>
+                <div 
+                  className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#2f2f2f] text-white"
+                  style={{ 
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)"
+                  }}
+                >
+                  <span className="absolute top-8 left-8 opacity-40">( 03 )</span>
+                  <p className="text-2xl md:text-3xl font-medium">Visual Design Systems</p>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </section>
+
+      {/* Extra scroll space */}
+      {/* <section className="w-screen h-screen bg-[#0f0f0f]"></section> */}
     </>
   );
 };
