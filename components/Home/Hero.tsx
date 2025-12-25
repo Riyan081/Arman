@@ -98,10 +98,10 @@ const Hero: React.FC = () => {
 
           if (!cardContainer || !stickyHeader) return;
 
-          // Header fade in
+          // Header fade in - MODIFIED: Ends at -100px to position it higher
           if (progress >= 0.1 && progress <= 0.25) {
             const headerProgress = gsap.utils.mapRange(0.1, 0.25, 0, 1, progress);
-            const yValue = gsap.utils.mapRange(0, 1, 40, 0, headerProgress);
+            const yValue = gsap.utils.mapRange(0, 1, 40, -100, headerProgress);
             const opacityValue = gsap.utils.mapRange(0, 1, 0, 1, headerProgress);
 
             gsap.set(stickyHeader, {
@@ -115,7 +115,7 @@ const Hero: React.FC = () => {
             });
           } else if (progress > 0.25) {
             gsap.set(stickyHeader, {
-              y: -90,
+              y: -100,
               opacity: 1,
             });
           }
@@ -290,8 +290,8 @@ const Hero: React.FC = () => {
 
         {showCards && (
           <>
-            <div className="sticky-header absolute top-[20%] left-1/2 -translate-x-1/2">
-              <h1 className="text-4xl md:text-6xl font-medium text-center text-white" style={{ transform: "translateY(40px)", opacity: 0 }}>
+            <div className="sticky-header absolute top-[20%] left-1/2 -translate-x-1/2 z-999 w-full px-8">
+              <h1 className="text-4xl md:text-6xl font-medium text-center text-white whitespace-nowrap" style={{ transform: "translateY(40px)", opacity: 0 }}>
                 Three pillars with one purpose
               </h1>
             </div>
@@ -308,7 +308,6 @@ const Hero: React.FC = () => {
                   transformStyle: "preserve-3d",
                   transformOrigin: "top",
                   borderRadius: "32px 0 0 32px",
-                  // border: "0.3em solid #fff"
                 }}
               >
                 <div 
@@ -336,7 +335,6 @@ const Hero: React.FC = () => {
                   aspectRatio: "5/7",
                   transformStyle: "preserve-3d",
                   transformOrigin: "top",
-                  //border: "0.3em solid #fff",
                   borderLeft: "none",
                   borderRight: "none"
                 }}
@@ -367,7 +365,6 @@ const Hero: React.FC = () => {
                   transformStyle: "preserve-3d",
                   transformOrigin: "top",
                   borderRadius: "0 32px 32px 0",
-                 // border: "0.3em solid #fff"
                 }}
               >
                 <div 
@@ -391,9 +388,6 @@ const Hero: React.FC = () => {
           </>
         )}
       </section>
-
-      {/* Extra scroll space */}
-      {/* <section className="w-screen h-screen bg-[#0f0f0f]"></section> */}
     </>
   );
 };
