@@ -158,6 +158,13 @@ const Hero: React.FC = () => {
               ease: "power3.out",
             });
 
+            // Remove borders when cards separate
+            gsap.to([".card-front", ".card-back"], {
+              borderWidth: "0px",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
             isGapAnimationCompleted = true;
           } else if (progress < 0.35 && isGapAnimationCompleted) {
             gsap.to(cardContainer, {
@@ -180,6 +187,13 @@ const Hero: React.FC = () => {
 
             gsap.to("#card-3", {
               borderRadius: "0 20px 20px 0",
+              duration: 0.5,
+              ease: "power3.out",
+            });
+
+            // Restore borders when cards come back together
+            gsap.to([".card-front", ".card-back"], {
+              borderWidth: "0.3em",
               duration: 0.5,
               ease: "power3.out",
             });
@@ -290,7 +304,7 @@ const Hero: React.FC = () => {
 
         {showCards && (
           <>
-            <div className="sticky-header absolute top-[20%] left-1/2 -translate-x-1/2 z-999 w-full px-8">
+            <div className="sticky-header absolute top-[20%] left-1/2 -translate-x-1/2  w-full px-8">
               <h1 className="text-4xl md:text-6xl font-medium text-center text-white whitespace-nowrap" style={{ transform: "translateY(40px)", opacity: 0 }}>
                 Three pillars with one purpose
               </h1>
@@ -312,7 +326,7 @@ const Hero: React.FC = () => {
               >
                 <div 
                   className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
-                  style={{ backfaceVisibility: "hidden" }}
+                  style={{ backfaceVisibility: "hidden", borderLeft: "0.3em solid #fff",borderTop: "0.3em solid #fff", borderBottom: "0.3em solid #fff" }}
                 >
                   <img src="/images/work-items/work-item-1.jpg" alt="" className="w-full h-full object-cover" />
                 </div>
@@ -320,7 +334,8 @@ const Hero: React.FC = () => {
                   className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#b2b2b2] text-[#0f0f0f]"
                   style={{ 
                     backfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)"
+                    transform: "rotateY(180deg)",
+                    border: "0.3em solid #fff"
                   }}
                 >
                   <span className="absolute top-8 left-8 opacity-40">( 01 )</span>
@@ -341,7 +356,7 @@ const Hero: React.FC = () => {
               >
                 <div 
                   className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
-                  style={{ backfaceVisibility: "hidden" }}
+                  style={{ backfaceVisibility: "hidden", borderTop: "0.3em solid #fff",borderBottom: "0.3em solid #fff"  }}
                 >
                   <img src="/images/work-items/work-item-2.jpg" alt="" className="w-full h-full object-cover" />
                 </div>
@@ -349,7 +364,8 @@ const Hero: React.FC = () => {
                   className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#ce2017] text-white"
                   style={{ 
                     backfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)"
+                    transform: "rotateY(180deg)",
+                    border: "0.3em solid #fff"
                   }}
                 >
                   <span className="absolute top-8 left-8 opacity-40">( 02 )</span>
@@ -369,7 +385,7 @@ const Hero: React.FC = () => {
               >
                 <div 
                   className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
-                  style={{ backfaceVisibility: "hidden" }}
+                  style={{ backfaceVisibility: "hidden", borderRight: "0.3em solid #fff",borderTop: "0.3em solid #fff", borderBottom: "0.3em solid #fff"  }}
                 >
                   <img src="/images/work-items/work-item-3.jpg" alt="" className="w-full h-full object-cover" />
                 </div>
@@ -377,7 +393,8 @@ const Hero: React.FC = () => {
                   className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#2f2f2f] text-white"
                   style={{ 
                     backfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)"
+                    transform: "rotateY(180deg)",
+                    border: "0.3em solid #fff"
                   }}
                 >
                   <span className="absolute top-8 left-8 opacity-40">( 03 )</span>
