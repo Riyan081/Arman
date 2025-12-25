@@ -115,17 +115,33 @@ const Hero: React.FC = () => {
             });
           } else if (progress > 0.25) {
             gsap.set(stickyHeader, {
-              y: 0,
+              y: -90,
               opacity: 1,
             });
           }
 
-          // Width animation
+          // Width animation - start from 90% (matching hero image)
           if (progress <= 0.25) {
-            const widthPercentage = gsap.utils.mapRange(0, 0.25, 100, 75, progress);
+            const widthPercentage = gsap.utils.mapRange(0, 0.25, 90, 75, progress);
             gsap.set(cardContainer, { width: `${widthPercentage}%` });
           } else {
             gsap.set(cardContainer, { width: "75%" });
+          }
+          
+          // Border radius animation - smooth transition from 2em to 20px
+          if (progress <= 0.25) {
+            const borderRadiusValue = gsap.utils.mapRange(0, 0.25, 32, 20, progress);
+            gsap.set("#card-1", { borderRadius: `${borderRadiusValue}px 0 0 ${borderRadiusValue}px` });
+            gsap.set("#card-2", { borderRadius: "0px" });
+            gsap.set("#card-3", { borderRadius: `0 ${borderRadiusValue}px ${borderRadiusValue}px 0` });
+          }
+          
+          // Vertical position - start slightly higher to match hero image
+          if (progress <= 0.15) {
+            const yValue = gsap.utils.mapRange(0, 0.15, 0, 40, progress);
+            gsap.set(cardContainer, { y: yValue });
+          } else {
+            gsap.set(cardContainer, { y: 40 });
           }
 
           // Gap and border radius animation
@@ -257,7 +273,7 @@ const Hero: React.FC = () => {
       <section className="relative w-screen h-screen p-8 bg-[#0f0f0f] flex justify-center items-center" ref={holderRef}>
         {!showCards && (
           <div
-            className="hero-img w-full h-full overflow-hidden rounded-[2em]"
+            className="hero-img w-[90%] h-[90%] overflow-hidden rounded-[2em]"
             style={{ 
               transform: "translateY(-110%) scale(0.25) rotate(-15deg)", 
               border: "0.3em solid #fff"
@@ -281,8 +297,8 @@ const Hero: React.FC = () => {
             </div>
 
             <div 
-              className="card-container flex w-full"
-              style={{ perspective: "1000px", transform: "translateY(40px)" }}
+              className="card-container flex w-[90%]"
+              style={{ perspective: "1000px" }}
             >
               <div 
                 className="card relative flex-1"
@@ -291,7 +307,8 @@ const Hero: React.FC = () => {
                   aspectRatio: "5/7",
                   transformStyle: "preserve-3d",
                   transformOrigin: "top",
-                  borderRadius: "20px 0 0 20px"
+                  borderRadius: "32px 0 0 32px",
+                  // border: "0.3em solid #fff"
                 }}
               >
                 <div 
@@ -318,7 +335,10 @@ const Hero: React.FC = () => {
                 style={{ 
                   aspectRatio: "5/7",
                   transformStyle: "preserve-3d",
-                  transformOrigin: "top"
+                  transformOrigin: "top",
+                  //border: "0.3em solid #fff",
+                  borderLeft: "none",
+                  borderRight: "none"
                 }}
               >
                 <div 
@@ -346,7 +366,8 @@ const Hero: React.FC = () => {
                   aspectRatio: "5/7",
                   transformStyle: "preserve-3d",
                   transformOrigin: "top",
-                  borderRadius: "0 20px 20px 0"
+                  borderRadius: "0 32px 32px 0",
+                 // border: "0.3em solid #fff"
                 }}
               >
                 <div 
