@@ -124,10 +124,20 @@ export default function Menu() {
       menuAnimation.current.play();
       menuBarAnimation.current.play();
       menuLinksAnimation.current.play();
+      // Lower the menu-bar z-index when menu opens
+      if (menuBarRef.current) {
+        menuBarRef.current.style.zIndex = "998";
+      }
     } else {
       menuAnimation.current.reverse();
       menuBarAnimation.current.reverse();
       menuLinksAnimation.current.reverse();
+      // Reset menu-bar z-index when menu closes
+      setTimeout(() => {
+        if (menuBarRef.current) {
+          menuBarRef.current.style.zIndex = "1000";
+        }
+      }, 1000); // Wait for animation to complete
     }
   }, [isMenuOpen]);
 

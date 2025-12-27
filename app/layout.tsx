@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "../components/LenisProvider";
 import localFont from "next/font/local";
-import Menu from "../components/Menu/Menu";
+import ConditionalMenu from "../components/Menu/ConditionalMenu";
 
 const appleGaramond = localFont({
   src: [
@@ -70,7 +70,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${appleGaramond.variable} ${coolveticaRg.variable} ${coolveticaCond.variable} ${coolveticaCram.variable} ${coolveticaHv.variable} antialiased`}
       >
-        <Menu />
+        <ConditionalMenu />
         <LenisProvider>{children}</LenisProvider>
       </body>
     </html>

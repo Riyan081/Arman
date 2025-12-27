@@ -123,6 +123,7 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
+    overflow-x:hidden;
   }
 }
 
@@ -179,6 +180,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 0.7em 0.1em 1em;
+  position:absolute;
+  top:0; left:0;
 }
 
 .menu-logo a {

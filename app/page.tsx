@@ -1,7 +1,12 @@
 import Hero from "@/components/Home/Hero";
 import BottomText from "@/components/Home/BottomText";
 import Image from "next/image";
-import FeaturedWork from "@/components/FeaturedWork";
+
+import FeaturedWorkz from "@/components/Home/FeaturedWorkz";
+import ContactCta from "@/components/Home/ContactCta";
+
+import Footer from "@/components/Home/Footer";
+import { Contact } from "lucide-react";
 
 export default function Home() {
      
@@ -24,8 +29,11 @@ export default function Home() {
       </section>
       
         <Hero />
-        <FeaturedWork />
-
+        
+        <FeaturedWorkz />
+<ContactCta/>
+<Footer/>
+        
      
 
      
