@@ -259,7 +259,7 @@ const Hero: React.FC = () => {
         <div className="hero-header-wrapper w-full">
           <div
             className="hero-header hero-header-1 w-full"
-            style={{ transform: "translateX(-20%)", position: "relative", zIndex: -1 }}
+            // style={{ transform: "translateX(-20%)", position: "relative" }}
           >
             <h1 className="text-[20vw] leading-[0.9]">Otis</h1>
           </div>
