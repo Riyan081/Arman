@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const AboutHero = () => {
   const heroRef = useRef(null);
   const portraitRef = useRef(null);
-  const scrollTriggerInstances = useRef([]);
+  const scrollTriggerInstances = useRef<gsap.plugins.ScrollTrigger[]>([]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);

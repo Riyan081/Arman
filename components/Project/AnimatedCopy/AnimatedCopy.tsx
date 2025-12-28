@@ -20,7 +20,7 @@ type AnimatedCopyProps = {
   lineSelector?: string;
   animateOnScroll?: boolean;
   direction?: "top" | "bottom";
-  tag?: keyof JSX.IntrinsicElements | React.ElementType;
+  tag?: keyof React.JSX.IntrinsicElements | React.ElementType;
 };
 
 const AnimatedCopy = ({

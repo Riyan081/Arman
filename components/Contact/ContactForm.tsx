@@ -44,7 +44,7 @@ const ContactForm = () => {
           </div>
 
           <div className="form-item">
-            <textarea type="text" rows={6} placeholder="Message" />
+            <textarea rows={6} placeholder="Message" />
           </div>
 
           <div className="form-item">

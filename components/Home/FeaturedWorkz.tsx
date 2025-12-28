@@ -6,9 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const FeaturedWorkz = () => {
   const sectionRef = useRef(null);
   const featuredTitlesRef = useRef(null);
-  const imagesContainerRef = useRef(null);
-  const indicatorContainerRef = useRef(null);
-  const scrollTriggerInstanceRef = useRef(null);
+  const imagesContainerRef = useRef<HTMLDivElement | null>(null);
+  const indicatorContainerRef = useRef<HTMLDivElement | null>(null);
+  const scrollTriggerInstanceRef = useRef<gsap.plugins.ScrollTrigger | null>(null);
 
   const workItems = [
     { id: 1, title: 'Work Playground', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=400&fit=crop' },
@@ -40,6 +40,8 @@ const FeaturedWorkz = () => {
       }
 
       const indicatorContainer = indicatorContainerRef.current;
+      if (!indicatorContainer) return;
+
       indicatorContainer.innerHTML = '';
 
       // Create indicators
@@ -89,6 +91,8 @@ const FeaturedWorkz = () => {
       const moveDistance = window.innerWidth * 4;
 
       const imagesContainer = imagesContainerRef.current;
+      if (!imagesContainer) return;
+
       imagesContainer.innerHTML = '';
 
       // Create image cards
@@ -111,8 +115,8 @@ const FeaturedWorkz = () => {
         imagesContainer.appendChild(featuredImgCard);
       }
 
-      const featuredImgCards = imagesContainer.querySelectorAll('.featured-img-card');
-      featuredImgCards.forEach((featuredImgCard) => {
+      const featuredImgCards = imagesContainer.querySelectorAll<HTMLDivElement>('.featured-img-card');
+      featuredImgCards.forEach((featuredImgCard: HTMLDivElement) => {
         gsap.set(featuredImgCard, {
           z: -1500,
           scale: 0,
@@ -149,7 +153,7 @@ const FeaturedWorkz = () => {
           const totalIndicators = indicators.length;
           const progressPerIndicator = 1 / totalIndicators;
 
-          indicators.forEach((indicator, index) => {
+          indicators.forEach((indicator: Element, index: number) => {
             const indicatorStart = index * progressPerIndicator;
             const indicatorOpacity = self.progress > indicatorStart ? 1 : 0.2;
 

@@ -10,11 +10,11 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const WorkPortfolio = () => {
   const headerContentRef = useRef(null);
-  const headerTitleRefs = useRef([]);
+  const headerTitleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
   const profileIconRef = useRef(null);
   const arrowIconRef = useRef(null);
-  const workItemsRef = useRef([]);
-  const scrollTriggersRef = useRef([]);
+  const workItemsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollTriggersRef = useRef<gsap.plugins.ScrollTrigger[]>([]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -156,9 +156,13 @@ const WorkPortfolio = () => {
               src="/images/work-header/work-portrait.jpg"
               alt="Otis Valen portrait"
               className="w-full h-full object-cover"
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center text-5xl bg-gradient-to-br from-indigo-500 to-purple-600">👤</div>';
+              onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+                const img = e.currentTarget as HTMLImageElement;
+                img.style.display = 'none';
+                const parent = img.parentElement as HTMLElement | null;
+                if (parent) {
+                  parent.innerHTML = '<div class="w-full h-full flex items-center justify-center text-5xl bg-gradient-to-br from-indigo-500 to-purple-600">👤</div>';
+                }
               }}
             />
           </div>
@@ -169,13 +173,13 @@ const WorkPortfolio = () => {
 
           <div className="work-header-title mb-24">
             <h1
-              ref={el => headerTitleRefs.current[0] = el}
+              ref={(el) => { headerTitleRefs.current[0] = el; }}
               className="text-5xl md:text-6xl lg:text-8xl font-extrabold m-0 overflow-hidden leading-tight px-1"
             >
               I'm Kinda Proud Of
             </h1>
             <h1
-              ref={el => headerTitleRefs.current[1] = el}
+              ref={(el) => { headerTitleRefs.current[1] = el; }}
               className="text-5xl md:text-6xl lg:text-8xl font-extrabold m-0 overflow-hidden leading-tight px-1"
             >
               Stuff I Made
@@ -192,16 +196,20 @@ const WorkPortfolio = () => {
 
         <div className="work-footer absolute w-full bottom-0 p-8 flex justify-between items-end">
           <div className="work-footer-symbols hidden lg:block h-4">
-            <img
-              src="/images/global/symbols.png"
-              alt=""
-              className="h-full"
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.parentElement.textContent = '✦ ✧ ✦';
-                e.target.parentElement.classList.add('text-base', 'opacity-60');
-              }}
-            />
+              <img
+                src="/images/global/symbols.png"
+                alt=""
+                className="h-full"
+                onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+                  const img = e.currentTarget as HTMLImageElement;
+                  img.style.display = 'none';
+                  const parent = img.parentElement as HTMLElement | null;
+                  if (parent) {
+                    parent.textContent = '✦ ✧ ✦';
+                    parent.classList.add('text-base', 'opacity-60');
+                  }
+                }}
+              />
           </div>
           <div className="work-footer-scroll-down absolute left-1/2 -translate-x-1/2 lg:left-8 lg:translate-x-0">
             <p className="text-sm m-0">Enter the Archive</p>
@@ -220,7 +228,7 @@ const WorkPortfolio = () => {
               <div
                 key={item.id}
                 className="work-item relative flex-1"
-                ref={(el) => (workItemsRef.current[startIdx + idx] = el)}
+                ref={(el) => { workItemsRef.current[startIdx + idx] = el; }}
               >
                 <div className="work-item-img aspect-[5/3] rounded-2xl overflow-hidden mb-4">
                   <a href={`/project/${item.id}`} className="block w-full h-full">
@@ -228,9 +236,13 @@ const WorkPortfolio = () => {
                       src={item.img}
                       alt={item.title}
                       className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.target.style.display = 'none';
-                        e.target.parentElement.innerHTML = `<div class="w-full h-full bg-gradient-to-br from-blue-900 to-blue-500 flex items-center justify-center text-2xl font-semibold text-white">${item.title}</div>`;
+                      onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+                        const img = e.currentTarget as HTMLImageElement;
+                        img.style.display = 'none';
+                        const parent = img.parentElement as HTMLElement | null;
+                        if (parent) {
+                          parent.innerHTML = `<div class="w-full h-full bg-gradient-to-br from-blue-900 to-blue-500 flex items-center justify-center text-2xl font-semibold text-white">${item.title}</div>`;
+                        }
                       }}
                     />
                   </a>

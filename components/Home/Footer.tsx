@@ -2,10 +2,10 @@
 import { useEffect, useRef } from 'react';
 
 const Footer = () => {
-  const footerRef = useRef(null);
-  const explosionContainerRef = useRef(null);
-  const hasExplodedRef = useRef(false);
-  const animationIdRef = useRef(null);
+  const footerRef = useRef<HTMLDivElement | null>(null);
+  const explosionContainerRef = useRef<HTMLDivElement | null>(null);
+  const hasExplodedRef = useRef<boolean>(false);
+  const animationIdRef = useRef<number | null>(null);
 
   const config = {
     gravity: 0.25,
@@ -31,7 +31,15 @@ const Footer = () => {
   ];
 
   class Particle {
-    constructor(element) {
+    element: HTMLImageElement;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    rotation: number;
+    rotationSpeed: number;
+
+    constructor(element: HTMLImageElement) {
       this.element = element;
       this.x = 0;
       this.y = 0;
@@ -55,14 +63,14 @@ const Footer = () => {
     }
   }
 
-  const createParticles = () => {
+  const createParticles = (): void => {
     const container = explosionContainerRef.current;
     if (!container) return;
 
     container.innerHTML = '';
 
     imagePaths.forEach((path) => {
-      const particle = document.createElement('img');
+      const particle = document.createElement('img') as HTMLImageElement;
       particle.src = path;
       particle.classList.add('explosion-particle-img');
       particle.style.width = `${config.imageSize}px`;
@@ -79,10 +87,8 @@ const Footer = () => {
     const container = explosionContainerRef.current;
     if (!container) return;
 
-    const particleElements = container.querySelectorAll('.explosion-particle-img');
-    const particles = Array.from(particleElements).map(
-      (element) => new Particle(element)
-    );
+    const particleElements = container.querySelectorAll('.explosion-particle-img') as NodeListOf<HTMLImageElement>;
+    const particles = Array.from(particleElements).map((element) => new Particle(element));
 
     const animate = () => {
       particles.forEach((particle) => particle.update());
@@ -93,7 +99,10 @@ const Footer = () => {
           (particle) => particle.y > container.offsetHeight / 2
         )
       ) {
-        cancelAnimationFrame(animationIdRef.current);
+        if (animationIdRef.current !== null) {
+          cancelAnimationFrame(animationIdRef.current);
+          animationIdRef.current = null;
+        }
       }
     };
 
@@ -118,12 +127,12 @@ const Footer = () => {
 
   useEffect(() => {
     createParticles();
-    setTimeout(checkFooterPosition, 500);
+    window.setTimeout(checkFooterPosition, 500);
 
-    let checkTimeout;
+    let checkTimeout: number | undefined;
     const handleScroll = () => {
       clearTimeout(checkTimeout);
-      checkTimeout = setTimeout(checkFooterPosition, 5);
+      checkTimeout = window.setTimeout(checkFooterPosition, 5);
     };
 
     const handleResize = () => {

@@ -7,16 +7,16 @@ import "./Project.css";
 
 import ParallaxImage from "@/components/Project/ParallaxImage";
 import AnimatedCopy from "@/components/Project/AnimatedCopy/AnimatedCopy";
-import { getProjectById, getNextProject, projects } from "@/lib/projectsData";
+import { getProjectById, getNextProject, projects, Project } from "@/lib/projectsData";
 
 import ReactLenis from "lenis/react";
 
 const page = () => {
   const params = useParams();
   const router = useRouter();
-  const [project, setProject] = useState(null);
-  const [nextProject, setNextProject] = useState(null);
-  const [projectId, setProjectId] = useState(null);
+  const [project, setProject] = useState<Project | null>(null);
+  const [nextProject, setNextProject] = useState<Project | null>(null);
+  const [projectId, setProjectId] = useState<number | null>(null);
 
   useEffect(() => {
     if (params?.id) {
@@ -209,15 +209,15 @@ const page = () => {
           Next
         </AnimatedCopy>
 
-        <a href={`/project/${nextProject.id}`}>
+        <a href={`/project/${nextProject?.id}`}>
           <div className="next-project-img">
             <div className="next-project-img-wrapper">
-              <ParallaxImage src={nextProject.bannerImage} alt={nextProject.title} />
+              <ParallaxImage src={nextProject?.bannerImage || ""} alt={nextProject?.title || ""} />
             </div>
           </div>
 
           <AnimatedCopy tag="h4" animateOnScroll={true}>
-            {nextProject.title}
+            {nextProject?.title}
           </AnimatedCopy>
         </a>
       </section>

@@ -3,14 +3,20 @@ import React, { useRef, useEffect, useState } from "react";
 
 import { useLenis } from "lenis/react";
 
-const lerp = (start, end, factor) => start + (end - start) * factor;
+const lerp = (start: number, end: number, factor: number): number => start + (end - start) * factor;
 
-const ParallaxImage = ({ src, alt, speed = 0.2 }) => {
-  const imageRef = useRef(null);
-  const bounds = useRef(null);
-  const currentTranslateY = useRef(0);
-  const targetTranslateY = useRef(0);
-  const rafId = useRef(null);
+type ParallaxImageProps = {
+  src: string;
+  alt?: string;
+  speed?: number;
+};
+
+const ParallaxImage: React.FC<ParallaxImageProps> = ({ src, alt = "", speed = 0.2 }) => {
+  const imageRef = useRef<HTMLImageElement | null>(null);
+  const bounds = useRef<{ top: number; bottom: number; height: number } | null>(null);
+  const currentTranslateY = useRef<number>(0);
+  const targetTranslateY = useRef<number>(0);
+  const rafId = useRef<number | null>(null);
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
@@ -73,7 +79,7 @@ const ParallaxImage = ({ src, alt, speed = 0.2 }) => {
     };
   }, [isDesktop]);
 
-  useLenis(({ scroll }) => {
+  useLenis(({ scroll }: { scroll: number }) => {
     if (!isDesktop || !bounds.current) return;
 
     const windowHeight = window.innerHeight;
