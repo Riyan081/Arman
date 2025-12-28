@@ -21,6 +21,7 @@ const appleGaramond = localFont({
 const coolveticaRg = localFont({
   src: [
     { path: "../public/font/Coolvetica-Rg.ttf", weight: "400", style: "normal" },
+    { path: "../public/font/Coolvetica-Rg-It.otf", weight: "400", style: "italic" },
     { path: "../public/font/Coolvetica-Rg-It.ttf", weight: "400", style: "italic" },
   ],
   variable: "--font-cool-rg",

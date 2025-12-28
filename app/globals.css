@@ -137,6 +137,8 @@
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
+  .font-cool { font-family: var(--font-cool-rg), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .font-cool-italic { font-family: var(--font-cool-rg), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-style: italic; }
 }
 
 /* --- CUSTOM MENU STYLES --- */

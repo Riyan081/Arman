@@ -9,6 +9,13 @@ const Hero: React.FC = () => {
   const cardScrollTrigger = useRef<any>(null);
   const [showCards, setShowCards] = useState(false);
 
+  // --- MANUAL CONFIGURATION ---
+  const myImage = "/images/hero/Artboard 2.jpg";
+  const imgScale = 1.0; 
+  const posLeft = "15% 50%";   
+  const posCenter = "50% 50%"; 
+  const posRight = "85% 50%";  
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     gsap.registerPlugin(ScrollTrigger);
@@ -21,7 +28,7 @@ const Hero: React.FC = () => {
     let isFlipAnimationCompleted = false;
 
     const initAnimations = () => {
-      // Cleanup previous triggers if they exist
+      // Cleanup previous triggers
       if (scrollTriggerInstance.current) {
         try { scrollTriggerInstance.current.kill(); } catch (e) {}
       }
@@ -29,7 +36,7 @@ const Hero: React.FC = () => {
         try { cardScrollTrigger.current.kill(); } catch (e) {}
       }
 
-      // Initial hero animation (Drop in and scale)
+      // 1. Hero Animation
       scrollTriggerInstance.current = ScrollTrigger.create({
         trigger: holder,
         start: "top bottom",
@@ -52,7 +59,7 @@ const Hero: React.FC = () => {
         },
       });
 
-      // Card animation (Expand, Split, Flip)
+      // 2. Card Split Animation
       cardScrollTrigger.current = ScrollTrigger.create({
         trigger: holder,
         start: "top top",
@@ -80,7 +87,7 @@ const Hero: React.FC = () => {
             gsap.set(stickyHeader, { y: -100, opacity: 1 });
           }
 
-          // Width Animation
+          // Container Width
           if (progress <= 0.25) {
             const widthPercentage = gsap.utils.mapRange(0, 0.25, 90, 75, progress);
             gsap.set(cardContainer, { width: `${widthPercentage}%` });
@@ -88,12 +95,12 @@ const Hero: React.FC = () => {
             gsap.set(cardContainer, { width: "75%" });
           }
 
-          // Initial Border Radius
+          // Border Radius
           if (progress <= 0.25) {
-            const borderRadiusValue = gsap.utils.mapRange(0, 0.25, 32, 20, progress);
-            gsap.set("#card-1", { borderRadius: `${borderRadiusValue}px 0 0 ${borderRadiusValue}px` });
+            const rVal = gsap.utils.mapRange(0, 0.25, 32, 20, progress);
+            gsap.set("#card-1", { borderRadius: `${rVal}px 0 0 ${rVal}px` });
             gsap.set("#card-2", { borderRadius: "0px" });
-            gsap.set("#card-3", { borderRadius: `0 ${borderRadiusValue}px ${borderRadiusValue}px 0` });
+            gsap.set("#card-3", { borderRadius: `0 ${rVal}px ${rVal}px 0` });
           }
 
           // Vertical Position
@@ -103,7 +110,7 @@ const Hero: React.FC = () => {
             gsap.set(cardContainer, { y: 40 });
           }
 
-          // Split & Scale Animation
+          // Gap & Scale
           if (progress >= 0.35 && !isGapAnimationCompleted) {
             gsap.to(cardContainer, { gap: "20px", duration: 0.5, ease: "power3.out" });
             gsap.to(["#card-1", "#card-2", "#card-3"], { borderRadius: "20px", scale: 0.9, duration: 0.5, ease: "power3.out" });
@@ -145,30 +152,45 @@ const Hero: React.FC = () => {
 
   return (
     <>
-      <section className="bg-[#EDF1E8] relative w-screen h-screen p-8 flex flex-col justify-center items-center overflow-x-hidden">
-        <div className="hero-header-wrapper w-full">
-          <div className="hero-header hero-header-1 w-full" style={{ transform: "translateX(-20%)", position: "relative", zIndex: 1 }}>
-            <h1 className="text-[20vw] leading-[0.9]">Otis</h1>
-          </div>
-          <div className="hero-header hero-header-2 w-full" style={{ transform: "translateX(20%)", position: "relative", zIndex: 2 }}>
-            <h1 className="text-[20vw] leading-[0.9]">Valen</h1>
-          </div>
-        </div>
+<section className="bg-[#EDF1E8] relative w-screen h-screen overflow-x-hidden ">
+  {/* Wrapper changed to absolute full screen. 
+      flex-col + justify-between pushes Visual to top, Artist to bottom.
+      p-8 adds spacing from edges.
+      pb-32 (padding-bottom) ensures Artist sits above the footer.
+  */}
+  <div className="relative h-screen w-screen ">
+    {/* VISUAL - Top Left (text-left is default) */}
+    <div className="absolute top-10 left-[5vw]">
+      <h1 className="text-[17vw] leading-[0.9] font-cool italic ">Meet</h1>
 
-        <div className="hero-footer absolute bottom-0 w-full p-8 flex justify-between items-center">
-          <div className="hero-footer-symbols h-4">
-            <img src="/images/global/symbols.png" alt="" className="h-4" />
-          </div>
-          <div className="hero-footer-scroll-down absolute left-1/2 -translate-x-1/2">
-            <p className="text-sm">Pixels by Otis / 2025</p>
-          </div>
-          <div className="hero-footer-tags">
-            <p className="text-sm">Portfolio Mode: ON</p>
-          </div>
-        </div>
-      </section>
+    </div>
+     <div className=" absolute top-[35vh] z-40">
+      <h1 className="text-[17vw] leading-[0.9] font-cool italic absolute left-[33vw] text-transparent [-webkit-text-stroke:4px_black] ">The</h1>
+      
+    </div>
+
+    {/* ARTIST - Bottom Right (added text-right) */}
+    <div className=" absolute bottom-10 right-30">
+      <h1 className="text-[17vw] leading-[0.9] font-cool italic">Maker</h1>
+    </div>
+  </div>
+
+  <div className="hero-footer absolute bottom-0 w-full p-8 flex justify-between items-center z-20">
+    <div className="hero-footer-symbols h-4">
+      <img src="/images/global/symbols.png" alt="" className="h-4" />
+    </div>
+    <div className="hero-footer-scroll-down absolute left-1/2 -translate-x-1/2">
+      <p className="text-sm">Pixels by Otis / 2025</p>
+    </div>
+    <div className="hero-footer-tags">
+      <p className="text-sm">Portfolio Mode: ON</p>
+    </div>
+  </div>
+</section>
 
       <section className="relative w-screen h-screen p-8 bg-[#0f0f0f] flex justify-center items-center" ref={holderRef}>
+        
+        {/* === STATIC HERO IMAGE === */}
         {!showCards && (
           <div
             className="hero-img w-[90%] h-[90%] overflow-hidden rounded-[2em]"
@@ -177,9 +199,8 @@ const Hero: React.FC = () => {
               border: "0.3em solid #fff"
             }}
           >
-            {/* STATIC IMAGE HERE */}
             <img 
-              src="/images/work-items/work-itemop.jpeg" 
+              src={myImage} 
               alt="" 
               className="w-full h-full object-cover block" 
             />
@@ -188,7 +209,7 @@ const Hero: React.FC = () => {
 
         {showCards && (
           <>
-            <div className="sticky-header absolute top-[20%] left-1/2 -translate-x-1/2  w-full px-8">
+            <div className="sticky-header absolute top-[20%] left-1/2 -translate-x-1/2 w-full px-8">
               <h1 className="text-4xl md:text-6xl font-medium text-center text-white whitespace-nowrap" style={{ transform: "translateY(40px)", opacity: 0 }}>
                 Three pillars with one purpose
               </h1>
@@ -196,7 +217,7 @@ const Hero: React.FC = () => {
 
             <div className="card-container flex w-[90%]" style={{ perspective: "1000px" }}>
               
-              {/* Card 1 */}
+              {/* === CARD 1 (LEFT SIDE) === */}
               <div 
                 className="card relative flex-1"
                 id="card-1"
@@ -204,20 +225,36 @@ const Hero: React.FC = () => {
               >
                 <div 
                   className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
-                  style={{ backfaceVisibility: "hidden", borderLeft: "0.3em solid #fff", borderTop: "0.3em solid #fff", borderBottom: "0.3em solid #fff" }}
+                  style={{ 
+                    backfaceVisibility: "hidden", 
+                    borderLeft: "0.3em solid #fff", 
+                    borderTop: "0.3em solid #fff", 
+                    borderBottom: "0.3em solid #fff",
+                    borderRightStyle: "none" // 👈 ADDED THIS
+                  }}
                 >
-                  <img src="/images/work-items/work-itemop.jpeg" alt="" className="w-full h-full object-cover " />
+                  <img 
+                    src="/images/hero/Artboard-2-copy.jpg"
+                    alt="" 
+                    className="w-full h-full object-cover" 
+                    style={{ transform: `scale(${imgScale})`, objectPosition: posLeft }}
+                  />
                 </div>
                 <div 
                   className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#b2b2b2] text-[#0f0f0f]"
-                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", border: "0.3em solid #fff" }}
+                  style={{ 
+                    backfaceVisibility: "hidden", 
+                    transform: "rotateY(180deg)", 
+                    border: "0.3em solid #fff",
+                    borderRightStyle: "none" // 👈 ADDED THIS
+                  }}
                 >
                   <span className="absolute top-8 left-8 opacity-40">( 01 )</span>
                   <p className="text-2xl md:text-3xl font-medium">Interactive Web Experiences</p>
                 </div>
               </div>
 
-              {/* Card 2 */}
+              {/* === CARD 2 (MIDDLE) === */}
               <div 
                 className="card relative flex-1"
                 id="card-2"
@@ -225,20 +262,37 @@ const Hero: React.FC = () => {
               >
                 <div 
                   className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
-                  style={{ backfaceVisibility: "hidden", borderTop: "0.3em solid #fff", borderBottom: "0.3em solid #fff"  }}
+                  style={{ 
+                    backfaceVisibility: "hidden", 
+                    borderTop: "0.3em solid #fff", 
+                    borderBottom: "0.3em solid #fff",
+                    borderLeftStyle: "none", // 👈 ADDED THIS
+                    borderRightStyle: "none" // 👈 ADDED THIS
+                  }}
                 >
-                  <img src="/images/work-items/work-itemop.jpeg" alt="" className="w-full h-full object-cover object-center" />
+                  <img 
+                    src="/images/hero/Artboard-2-copy-2.jpg"
+                    alt="" 
+                    className="w-full h-full object-cover" 
+                    style={{ transform: `scale(${imgScale})`, objectPosition: posCenter }}
+                  />
                 </div>
                 <div 
                   className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#ce2017] text-white"
-                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", border: "0.3em solid #fff" }}
+                  style={{ 
+                    backfaceVisibility: "hidden", 
+                    transform: "rotateY(180deg)", 
+                    border: "0.3em solid #fff",
+                    borderLeftStyle: "none", // 👈 ADDED THIS
+                    borderRightStyle: "none" // 👈 ADDED THIS
+                  }}
                 >
                   <span className="absolute top-8 left-8 opacity-40">( 02 )</span>
                   <p className="text-2xl md:text-3xl font-medium">Thoughtful Design Language</p>
                 </div>
               </div>
 
-              {/* Card 3 */}
+              {/* === CARD 3 (RIGHT SIDE) === */}
               <div 
                 className="card relative flex-1"
                 id="card-3"
@@ -246,13 +300,29 @@ const Hero: React.FC = () => {
               >
                 <div 
                   className="card-front absolute w-full h-full rounded-[inherit] overflow-hidden"
-                  style={{ backfaceVisibility: "hidden", borderRight: "0.3em solid #fff", borderTop: "0.3em solid #fff", borderBottom: "0.3em solid #fff"  }}
+                  style={{ 
+                    backfaceVisibility: "hidden", 
+                    borderRight: "0.3em solid #fff", 
+                    borderTop: "0.3em solid #fff", 
+                    borderBottom: "0.3em solid #fff",
+                    borderLeftStyle: "none" // 👈 ADDED THIS
+                  }}
                 >
-                  <img src="/images/work-items/work-itemop.jpeg" alt="" className="w-full h-full object-cover object-right" />
+                  <img 
+                    src="/images/hero/Artboard-2-copy-3.jpg"
+                    alt="" 
+                    className="w-full h-full object-cover" 
+                    style={{ transform: `scale(${imgScale})`, objectPosition: posRight }}
+                  />
                 </div>
                 <div 
                   className="card-back absolute w-full h-full rounded-[inherit] overflow-hidden flex justify-center items-center text-center p-8 bg-[#2f2f2f] text-white"
-                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", border: "0.3em solid #fff" }}
+                  style={{ 
+                    backfaceVisibility: "hidden", 
+                    transform: "rotateY(180deg)", 
+                    border: "0.3em solid #fff",
+                    borderLeftStyle: "none" // 👈 ADDED THIS
+                  }}
                 >
                   <span className="absolute top-8 left-8 opacity-40">( 03 )</span>
                   <p className="text-2xl md:text-3xl font-medium">Visual Design Systems</p>
