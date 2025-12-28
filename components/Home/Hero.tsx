@@ -98,7 +98,7 @@ const Hero: React.FC = () => {
 
           if (!cardContainer || !stickyHeader) return;
 
-          // Header fade in - MODIFIED: Ends at -100px to position it higher
+          // Header fade in - Ends at -100px to position it higher
           if (progress >= 0.1 && progress <= 0.25) {
             const headerProgress = gsap.utils.mapRange(0.1, 0.25, 0, 1, progress);
             const yValue = gsap.utils.mapRange(0, 1, 40, -100, headerProgress);
@@ -144,7 +144,7 @@ const Hero: React.FC = () => {
             gsap.set(cardContainer, { y: 40 });
           }
 
-          // Gap and border radius animation
+          // Gap, Border Radius, and Scale Animation
           if (progress >= 0.35 && !isGapAnimationCompleted) {
             gsap.to(cardContainer, {
               gap: "20px",
@@ -154,6 +154,7 @@ const Hero: React.FC = () => {
 
             gsap.to(["#card-1", "#card-2", "#card-3"], {
               borderRadius: "20px",
+              scale: 0.9, // <--- ADDED: Reduces size to 90%
               duration: 0.5,
               ease: "power3.out",
             });
@@ -175,18 +176,21 @@ const Hero: React.FC = () => {
 
             gsap.to("#card-1", {
               borderRadius: "20px 0 0 20px",
+              scale: 1, // <--- ADDED: Restore size
               duration: 0.5,
               ease: "power3.out",
             });
 
             gsap.to("#card-2", {
               borderRadius: "0px",
+              scale: 1, // <--- ADDED: Restore size
               duration: 0.5,
               ease: "power3.out",
             });
 
             gsap.to("#card-3", {
               borderRadius: "0 20px 20px 0",
+              scale: 1, // <--- ADDED: Restore size
               duration: 0.5,
               ease: "power3.out",
             });
@@ -259,7 +263,7 @@ const Hero: React.FC = () => {
         <div className="hero-header-wrapper w-full">
           <div
             className="hero-header hero-header-1 w-full"
-            // style={{ transform: "translateX(-20%)", position: "relative" }}
+            style={{ transform: "translateX(-20%)", position: "relative", zIndex: 1 }} // <--- FIXED: zIndex 1
           >
             <h1 className="text-[20vw] leading-[0.9]">Otis</h1>
           </div>
