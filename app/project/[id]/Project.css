@@ -12,9 +12,10 @@
 
 .project-banner-img {
   position: relative;
-  width: 100svw;
+  width: 90vw;
   height: 100svh;
   overflow: hidden;
+  margin-left:5vw;
 }
 
 .project-banner-img-wrapper {
@@ -43,7 +44,7 @@
 }
 
 .project-images {
-  background-color: var(--fg);
+  background-color:#0F0F0F;
   color: var(--bg);
   padding: 4em 2em;
 }
@@ -111,6 +112,7 @@
 
   .project-images {
     padding: 4em 1.25em;
+    background-color: black;
   }
 
   .project-images-container {

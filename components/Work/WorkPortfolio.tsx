@@ -4,21 +4,9 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { projects } from '@/lib/projectsData';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
-
-const workItems = [
-  { id: 1, title: 'Cosmic Deli', subtitle: 'Character Design', img: '/images/work-items/work-item-1.jpg' },
-  { id: 2, title: 'Skull Pop 7', subtitle: 'Color Exploration', img: '/images/work-items/work-item-2.jpg' },
-  { id: 3, title: 'Room 404', subtitle: '3D Composition', img: '/images/work-items/work-item-3.jpg' },
-  { id: 4, title: 'Red Dot Mission', subtitle: 'Narrative Design', img: '/images/work-items/work-item-4.jpg' },
-  { id: 5, title: 'Sweetbones', subtitle: 'Editorial Illustration', img: '/images/work-items/work-item-5.jpg' },
-  { id: 6, title: 'Carnival Bloom 31', subtitle: 'Pattern Design', img: '/images/work-items/work-item-6.jpg' },
-  { id: 7, title: 'Soft Noise', subtitle: 'Typography Play', img: '/images/work-items/work-item-7.jpg' },
-  { id: 8, title: 'Cloud Valley Echo', subtitle: 'Creative Direction', img: '/images/work-items/work-item-8.jpg' },
-  { id: 9, title: 'Heartbyte', subtitle: 'Logo Concept', img: '/images/work-items/work-item-9.jpg' },
-  { id: 10, title: 'Orbit Quilt', subtitle: 'Digital Collage', img: '/images/work-items/work-item-10.jpg' },
-];
 
 const WorkPortfolio = () => {
   const headerContentRef = useRef(null);
@@ -156,7 +144,7 @@ const WorkPortfolio = () => {
           display: inline-block;
         }
       `}</style>
-      
+
       {/* Header */}
       <section className="relative w-screen h-screen p-8 flex justify-center items-center text-center">
         <div className="flex flex-col justify-center items-center gap-4">
@@ -174,19 +162,19 @@ const WorkPortfolio = () => {
               }}
             />
           </div>
-          
+
           <p ref={headerContentRef} className="text-lg font-medium m-0 overflow-hidden leading-tight px-1">
             Feast your eyes, friend
           </p>
-          
+
           <div className="work-header-title mb-24">
-            <h1 
+            <h1
               ref={el => headerTitleRefs.current[0] = el}
               className="text-5xl md:text-6xl lg:text-8xl font-extrabold m-0 overflow-hidden leading-tight px-1"
             >
               I'm Kinda Proud Of
             </h1>
-            <h1 
+            <h1
               ref={el => headerTitleRefs.current[1] = el}
               className="text-5xl md:text-6xl lg:text-8xl font-extrabold m-0 overflow-hidden leading-tight px-1"
             >
@@ -204,9 +192,9 @@ const WorkPortfolio = () => {
 
         <div className="work-footer absolute w-full bottom-0 p-8 flex justify-between items-end">
           <div className="work-footer-symbols hidden lg:block h-4">
-            <img 
-              src="/images/global/symbols.png" 
-              alt="" 
+            <img
+              src="/images/global/symbols.png"
+              alt=""
               className="h-full"
               onError={(e) => {
                 e.target.style.display = 'none';
@@ -228,14 +216,14 @@ const WorkPortfolio = () => {
       <section className="work-items relative w-full min-h-full p-8 overflow-x-hidden flex flex-col gap-16 mb-32">
         {[0, 2, 4, 6, 8].map((startIdx) => (
           <div className="row flex flex-col lg:flex-row gap-8" key={startIdx}>
-            {workItems.slice(startIdx, startIdx + 2).map((item, idx) => (
+            {projects.slice(startIdx, startIdx + 2).map((item, idx) => (
               <div
                 key={item.id}
                 className="work-item relative flex-1"
                 ref={(el) => (workItemsRef.current[startIdx + idx] = el)}
               >
                 <div className="work-item-img aspect-[5/3] rounded-2xl overflow-hidden mb-4">
-                  <a href="/project" className="block w-full h-full">
+                  <a href={`/project/${item.id}`} className="block w-full h-full">
                     <img
                       src={item.img}
                       alt={item.title}
