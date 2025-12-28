@@ -20,27 +20,27 @@ const appleGaramond = localFont({
 
 const coolveticaRg = localFont({
   src: [
-    { path: "../public/font/Coolvetica Rg.ttf", weight: "400", style: "normal" },
-    { path: "../public/font/Coolvetica Rg It.ttf", weight: "400", style: "italic" },
+    { path: "../public/font/Coolvetica-Rg.ttf", weight: "400", style: "normal" },
+    { path: "../public/font/Coolvetica-Rg-It.ttf", weight: "400", style: "italic" },
   ],
   variable: "--font-cool-rg",
   display: "swap",
 });
 
 const coolveticaCond = localFont({
-  src: [{ path: "../public/font/Coolvetica Rg Cond.ttf", weight: "400", style: "normal" }],
+  src: [{ path: "../public/font/Coolvetica-Rg-Cond.ttf", weight: "400", style: "normal" }],
   variable: "--font-cool-cond",
   display: "swap",
 });
 
 const coolveticaCram = localFont({
-  src: [{ path: "../public/font/Coolvetica Rg Cram.ttf", weight: "400", style: "normal" }],
+  src: [{ path: "../public/font/Coolvetica-Rg-Cram.ttf", weight: "400", style: "normal" }],
   variable: "--font-cool-cram",
   display: "swap",
 });
 
 const coolveticaHv = localFont({
-  src: [{ path: "../public/font/Coolvetica Hv Comp.ttf", weight: "800", style: "normal" }],
+  src: [{ path: "../public/font/Coolvetica-Hv-Comp.ttf", weight: "800", style: "normal" }],
   variable: "--font-cool-hv",
   display: "swap",
 });

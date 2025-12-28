@@ -16,10 +16,10 @@ export default function Home() {
     <main className="min-h-screen">
       {/* Hero with background image behind text */}
       <section className="relative h-screen w-full">
-        <Image src="/hero.jpeg" alt="Background" fill className="object-cover" priority />
+        <Image src="/hero2.jpeg" alt="Background" fill className="object-cover" priority />
 
         {/* dark overlay to improve text contrast */}
-        <div className="absolute inset-0 bg-black/40 z-10" />
+        {/* <div className="absolute inset-0 bg-black/40 z-10" /> */}
 
         {/* text on top of the image */}
         <div className="absolute left-0 right-0 bottom-15 h-20 z-20 flex text-white px-6 overflow-y-hidden">

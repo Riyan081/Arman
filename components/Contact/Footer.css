@@ -1,109 +1,11 @@
+/* --- ContactFooter.css --- */
 
-
-/* --- GLOBAL STYLES & RESETS --- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Messina Sans";
+/* FOOTER CONTAINER DEFAULTS */
+.footer {
+  font-family: "Messina Sans", sans-serif;
   background-color: #e3e3db;
   color: #0f0f0f;
-}
-
-img {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  will-change: transform;
-}
-
-/* Typography Defaults */
-h1, h2, h3, h4, h5 {
-  text-transform: uppercase;
-  font-family: "Rader";
-}
-
-h1 {
-  font-size: 8vw;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 6.4vw;
-}
-
-h2 {
-  font-size: 5vw;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 4vw;
-}
-
-h3 {
-  font-size: 4vw;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 3.4vw;
-}
-
-h4 {
-  font-size: 2vw;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 2vw;
-}
-
-h5 {
-  font-size: 1.25rem;
-}
-
-p {
-  font-family: "Messina Sans";
-  font-size: 1rem;
-  font-weight: 600;
-  -webkit-font-smoothing: antialiased;
-}
-
-p.primary {
-  text-transform: uppercase;
-  font-family: "Messina Sans Mono";
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  -webkit-font-smoothing: antialiased;
-}
-
-p.secondary {
-  font-family: "Messina Sans";
-  font-size: 1rem;
-  font-weight: 600;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  display: block;
-  text-decoration: none;
-  text-transform: uppercase;
-  color: #0f0f0f;
-  font-family: "Messina Sans Mono";
-  font-size: 0.8rem;
-  font-weight: 600;
-  -webkit-font-smoothing: antialiased;
-}
-
-@media (max-width: 1000px) {
-  h1 { font-size: 14vw; line-height: 12vw; }
-  h2 { font-size: 10vw; line-height: 8vw; }
-  h3 { font-size: 8vw; line-height: 7vw; }
-  h4 { font-size: 6vw; line-height: 6vw; }
-}
-
-/* --- FOOTER SPECIFIC STYLES --- */
-.footer {
   width: 100vw;
-  height: 100%;
   min-height: 100svh;
   padding: 4em 2em 2em 2em;
   display: flex;
@@ -112,6 +14,97 @@ a {
   overflow: hidden;
 }
 
+.footer * {
+  box-sizing: border-box;
+}
+
+.footer img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* SCOPED TYPOGRAPHY (Only affects Footer) */
+.footer h1, .footer h2, .footer h3, .footer h4, .footer h5 {
+  text-transform: uppercase;
+  font-family: "Rader", sans-serif;
+}
+
+.footer h1 {
+  font-size: 8vw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 6.4vw;
+}
+
+.footer h2 {
+  font-size: 5vw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 4vw;
+}
+
+.footer h3 {
+  font-size: 4vw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 3.4vw;
+}
+
+.footer h4 {
+  font-size: 2vw;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 2vw;
+}
+
+.footer h5 {
+  font-size: 1.25rem;
+}
+
+.footer p {
+  font-family: "Messina Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+
+.footer p.primary {
+  text-transform: uppercase;
+  font-family: "Messina Sans Mono", monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.footer p.secondary {
+  font-family: "Messina Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.footer a {
+  display: block;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #0f0f0f;
+  font-family: "Messina Sans Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* MEDIA QUERIES (Scoped) */
+@media (max-width: 1000px) {
+  .footer h1 { font-size: 14vw; line-height: 12vw; }
+  .footer h2 { font-size: 10vw; line-height: 8vw; }
+  .footer h3 { font-size: 8vw; line-height: 7vw; }
+  .footer h4 { font-size: 6vw; line-height: 6vw; }
+}
+
+/* LAYOUT */
 .footer-row:nth-child(1) {
   display: flex;
   justify-content: space-between;

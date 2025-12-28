@@ -4,11 +4,20 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* --- 1. FONTS (Registered for Tailwind v4) --- */
+  /* Usage: className="font-sans", className="font-apple", etc. */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  --font-apple: var(--font-apple);
+  --font-cool-rg: var(--font-cool-rg);
+  --font-cool-cond: var(--font-cool-cond);
+  --font-cool-cram: var(--font-cool-cram);
+  --font-cool-hv: var(--font-cool-hv);
+
+  /* --- 2. COLORS --- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-sans: var(--font-apple, var(--font-geist-sans));
-  --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,6 +47,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* --- 3. RADIUS --- */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -47,6 +58,7 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+/* --- BASE VARIABLES --- */
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
@@ -123,32 +135,14 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
-    overflow-x:hidden;
+    overflow-x: hidden;
   }
 }
 
-/* Utility classes for available local fonts */
-:root {
-  --font-cool: var(--font-cool-rg);
-}
-
-.font-cool { font-family: var(--font-cool), var(--font-sans); }
-.font-cool-condensed { font-family: var(--font-cool-cond), var(--font-sans); }
-.font-cool-cram { font-family: var(--font-cool-cram), var(--font-sans); }
-.font-cool-heavy { font-family: var(--font-cool-hv), var(--font-sans); }
-
-/* AppleGaramond utility */
-.font-apple { font-family: var(--font-apple), var(--font-sans); }
-
-/* Example usage:
-   <h1 class="font-cool">Heading</h1>
-   <p class="font-cool-condensed">Condensed text</p>
-*/
-
-/* --- Menu styles (ported from original project) --- */
+/* --- CUSTOM MENU STYLES --- */
 .menu-container {
   position: fixed;
-  inset: 0; /* cover viewport */
+  inset: 0;
   z-index: 100000;
   pointer-events: none;
 }
@@ -162,7 +156,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(0, 0, 0, 0.35); /* slightly darker so visible on images */
+  background: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(10px);
   border-radius: 0.75rem;
   overflow: hidden;
@@ -180,15 +174,15 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 0.7em 0.1em 1em;
-  position:absolute;
-  top:0; left:0;
+  position: absolute;
+  top: 0; left: 0;
 }
 
 .menu-logo a {
   position: relative;
   display: inline-block;
   top: -0.05em;
-  color: #fff; /* ensure visible on images */
+  color: #fff;
 }
 
 .menu-actions {
@@ -272,7 +266,8 @@
 .menu-link-item .menu-link-item-holder a {
   position: relative;
   color: var(--bg);
-  font-family: "Rader", sans-serif;
+  /* You can now use var(--font-cool-rg) here if you like, or keep manual font-family */
+  font-family: var(--font-cool-rg), sans-serif; 
   font-size: 7vw;
   text-transform: uppercase;
   letter-spacing: -0.01em;
@@ -290,9 +285,7 @@
   .menu-link-item .menu-link-item-holder a { font-size: 16vw; }
 }
 
-/* --- end Menu styles --- */
-
-/* --- Home hero styles (ported) --- */
+/* --- CUSTOM HERO STYLES --- */
 .hero {
   position: relative;
   width: 100vw;
@@ -327,8 +320,3 @@
 }
 
 .hero-img-holder .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* featured/work and other styles omitted here (kept in original)
-   Keep responsive blocks from the provided CSS above if needed */
-
-/* --- end Home hero styles --- */

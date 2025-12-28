@@ -1,105 +1,94 @@
+/* --- ContactForm.css --- */
 
-
-/* --- GLOBAL STYLES & RESETS --- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Messina Sans";
-  background-color: #e3e3db;
-  color: #0f0f0f;
-}
-
-h1, h2, h3, h4, h5 {
-  text-transform: uppercase;
-  font-family: "Rader";
-}
-
-p {
-  font-family: "Messina Sans";
-  font-size: 1rem;
-  font-weight: 600;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Button & Input Defaults (Needed for Contact Form) */
-button {
-  outline: none;
-  border: none;
-}
-
-input,
-textarea,
-input:active,
-input:focus,
-textarea:active,
-textarea:focus {
-  border: none;
-  outline: none;
-  width: 100%;
-  padding: 1em;
-  font-family: "Messina Sans";
-  font-size: 1rem;
-  font-weight: 600;
-  -webkit-font-smoothing: antialiased;
-  border-radius: 0.5rem;
-}
-
-input::placeholder,
-textarea::placeholder {
-  font-family: "Messina Sans";
-  font-size: 1rem;
-  font-weight: 600;
-  -webkit-font-smoothing: antialiased;
-}
-
-.btn {
-  text-decoration: none;
-  text-transform: uppercase;
-  display: block;
-  width: max-content;
-  padding: 1em 2em;
-  font-family: "Messina Sans Mono";
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  border-radius: 0.4em;
-  background-color: #0f0f0f;
-  color: #e3e3db;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* --- CONTACT FORM SPECIFIC STYLES --- */
+/* SCOPED DEFAULTS (Only inside .contact-form) */
 .contact-form {
+  font-family: "Messina Sans", sans-serif;
+  color: #e3e3db;
+  /* Use the background color on the container, not the body */
+  background-color: #0f0f0f;
+  border-radius: 1em;
   padding: 2em;
   display: flex;
   flex-direction: column;
   gap: 4em;
   margin: 2em;
-  background-color: #0f0f0f;
-  border-radius: 1em;
 }
 
-.contact-form h3,
-.contact-form p,
-.contact-form input,
-.contact-form textarea {
+.contact-form * {
+  box-sizing: border-box;
+}
+
+.contact-form h1, 
+.contact-form h2, 
+.contact-form h3, 
+.contact-form h4, 
+.contact-form h5 {
+  text-transform: uppercase;
+  font-family: "Rader", sans-serif;
   color: #e3e3db;
 }
 
+.contact-form p {
+  font-family: "Messina Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+  color: #e3e3db;
+}
+
+.contact-form p.primary {
+  font-family: "Messina Sans Mono", monospace;
+  letter-spacing: 0.04em;
+}
+
+/* INPUTS & BUTTONS (Scoped) */
+.contact-form button {
+  outline: none;
+  border: none;
+}
+
 .contact-form input,
 .contact-form textarea {
-  background-color: #1f1f1f;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 1em;
+  font-family: "Messina Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+  border-radius: 0.5rem;
+  background-color: #1f1f1f; /* Specific input bg */
+  color: #e3e3db;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  font-family: "Messina Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+  opacity: 0.6;
 }
 
 .contact-form .btn {
+  text-decoration: none;
+  text-transform: uppercase;
+  display: block;
+  width: max-content;
+  padding: 1em 2em;
+  font-family: "Messina Sans Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 0.4em;
   background-color: #e3e3db;
   color: #0f0f0f;
+  -webkit-font-smoothing: antialiased;
+  cursor: pointer;
 }
 
+/* LAYOUT */
 .contact-form-row:nth-child(1) {
   width: 100%;
   display: flex;
